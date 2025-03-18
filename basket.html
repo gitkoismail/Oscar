@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="outher" content="İsmail Koçoğlu" />
+    <meta
+      name="discription"
+      content="This page is about creative and different silverware"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oscar Silver</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="header__h1 offscreen">Oscar Gümüş</h1>
+      <figure class="header__logo">
+        <img src="img/Oscar-Logo.jpg" alt="Logo" />
+        <figcaption class="offscreen">Oscar-Logo</figcaption>
+      </figure>
+      <div class="header__icons">
+        <a href="basket.html" class="icon-link">
+          <i class="fas fa-shopping-cart"></i> <!-- Sepet ikonu -->
+        </a>
+        <a href="membership.html" class="icon-link">
+          <i class="fas fa-user"></i> <!-- Üyelik ikonu -->
+        </a>
+      </div>
+      <nav class="header__nav">
+        <ul class="header__ul">
+          <li>
+            <a href="/" class="nowrap">Ana Sayfa</a>
+          </li>
+          <li>
+            <a href="special.html" class="nowrap">Size Özel</a>
+          </li>
+          <li>
+            <a href="opportunity.html">Fırsatlar</a>
+          </li>
+          <li>
+            <a href="favorite.html">En Çok Tıklanılanlar</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="main">
+      <div class="cart-container">
+        <h1>Sepetim</h1>
+        <div class="cart-items">
+          <!-- Sepet öğeleri buraya eklenecek -->
+        </div>
+        <div class="cart-summary">
+          <p>Toplam: <span id="total-price">0</span> TL</p>
+          <button id="checkout" class="checkout__button">Ödeme Yap</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

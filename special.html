@@ -18,20 +18,32 @@
   </head>
   <body>
     <header class="header">
-      <h1 class="header__h1">Oscar Silver</h1>
+      <h1 class="header__h1 offscreen">Oscar Gümüş</h1>
+      <figure class="header__logo">
+        <img src="img/Oscar-Logo.jpg" alt="Logo" />
+        <figcaption class="offscreen">Oscar-Logo</figcaption>
+      </figure>
+      <div class="header__icons">
+        <a href="basket.html" class="icon-link">
+          <i class="fas fa-shopping-cart"></i> <!-- Sepet ikonu -->
+        </a>
+        <a href="membership.html" class="icon-link">
+          <i class="fas fa-user"></i> <!-- Üyelik ikonu -->
+        </a>
+      </div>
       <nav class="header__nav">
         <ul class="header__ul">
           <li>
             <a href="/">Ana Sayfa</a>
           </li>
           <li>
-            <a href="/#overall">Genel Tasarım</a>
+            <a href="/#overall">Tasarımlar</a>
           </li>
           <li>
-            <a href="#">Fırsatlar</a>
+            <a href="opportunity.html">Fırsatlar</a>
           </li>
           <li>
-            <a href="#">Sizin Gözdeleriniz</a>
+            <a href="favorite.html">En Çok Tıklanılanlar</a>
           </li>
         </ul>
       </nav>
@@ -58,27 +70,93 @@
       </div>
     </section>
 
-    
-    <main class="main">
+    <section class="">
+      <h3 class="offscreen">Hayallerinizi Canlandırın...</h3>
+               <!-- El Yazısı -->
+  <div class="headwriting__container">
+    <p class="handwriting">Hayallerinizi Canlandırın...</p>
+  </div>
 
-         <!-- Kalp Atışı -->
-         <div class="heart-bit">
-          <p>
-             Sevdikleriniz için hayallerinizi gerçeğe dönüştürelim 
-          </p>
+  <form action="send_mail.php" method="post">
+    <fieldset class="main__fieldset">
+      <legend class="center">Kişisel Bilgi</legend>
+    <p>
+        <label class="main__label" for="firstName">Ad:</label>
+        <input class="input" type="text" name="firstName" id="firstName" placeholder="İsmail" autocomplete="on" required autofocus>
+    </p>
+    <p>
+        <label class="main__label" for="lastName">Soyad:</label>
+        <input class="input" type="text" name="lastName" id="lastName" placeholder="Koçoğlu" autocomplete="on" required>
+    </p>
+      <p>
+        <label class="main__label" for="email">E-Posta:</label>
+        <input class="input" type="email" id="email" name="email" placeholder="abc@gmail.com" required>
+      </p>
+    </fieldset>
+    <fieldset class="main__fieldset">
+        <legend class="offscreen">Send Me A Note</legend>
+        <label class="main__label" for="message">Senin Hayalin</label>
+        <br>
+        <textarea class="input" name="message" id="message" cols="30" rows="10" placeholder="Type your message here"></textarea>
+
+         <br>
+
+        <div id="dropArea">
+            <p>Buraya fotoğraf sürükleyin veya tıklayıp seçin.</p>
+            <input type="file" id="imageUpload" name="imageUpload" accept="image/*" hidden>
         </div>
 
-      <article id="overall" class="main__article">
-        <h2 class="main__h2 offscreen">Genel Tasarim</h2>
-        <ul class="main__ul">
-          <li><a href="special.html">Yüzükler</a></li>
-          <li><a href="#ring">Kolyeler</a></li>
-          <li><a href="#ring">Bileklikler</a></li>
-          <li><a href="#ring">Setler</a></li>
-          <li><a href="#ring">Küpeler</a></li>
-          <li><a href="#ring">Zincirler</a></li>
-          <li><a href="#ring">Doğal Taşlar</a></li>
-        </ul>
+        <div id="previewContainer"></div> <!-- Resim önizleme alanı -->
+        
+        <br>
+    </fieldset>
+        <br>
+        <div class="button-container">
+          <button class="main__button" type="submit">Gönder</button>
+          <button class="main__button" type="reset">Reset</button>
+      </div>      
+</form>
+
+    </section>
+
+    <main class="main">
+           <!-- El Yazısı -->
+    <div class="headwriting__container">
+      <p class="handwriting">Ulaşabildiğimiz Hayaller!..</p>
+    </div>
+
+      <article id="overall" class="main__article-special">
+        <h2 class="main__h2 offscreen">Özel Tasarim</h2>
+          <p class="main__p">
+            <figure>
+              <img src="img/d1.jpeg" alt="Hayaller">
+              <figcaption></figcaption>
+            </figure>
+          </p>
+          <p class="main__p">
+            <figure>
+              <img src="img/d2.jpg" alt="Hayaller">
+              <figcaption></figcaption>
+            </figure>
+          </p>
+          <p class="main__p">
+            <figure>
+              <img src="img/d3.jpg" alt="Hayaller">
+              <figcaption></figcaption>
+            </figure>
+          </p>
+          <p class="main__p">
+            <figure>
+              <img src="img/d3.jpg" alt="Hayaller">
+              <figcaption></figcaption>
+            </figure>
+          </p>
+          <p class="main__p">
+            <figure>
+              <img src="img/d1.jpeg" alt="Hayaller">
+              <figcaption></figcaption>
+            </figure>
+          </p>
       </article>
     </main>
     <footer>

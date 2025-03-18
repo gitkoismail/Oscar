@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="outher" content="İsmail Koçoğlu" />
+    <meta name="description" content="This page is about creative and different silverware" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oscar Silver</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+        <h1 class="header__h1 offscreen">Oscar Gümüş</h1>
+        <figure class="header__logo">
+          <img src="img/Oscar-Logo.jpg" alt="Logo">
+          <figcaption class="offscreen">Oscar-Logo</figcaption>
+        </figure>
+        <div class="header__icons">
+          <a href="basket.html" class="icon-link">
+            <i class="fas fa-shopping-cart"></i> <!-- Sepet ikonu -->
+          </a>
+          <a href="membership.html" class="icon-link">
+            <i class="fas fa-user"></i> <!-- Üyelik ikonu -->
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="header__ul">
+            <li>
+              <a href="/" class="nowrap">Ana Sayfa</a>
+            </li>
+            <li>
+              <a href="special.html" class="nowrap">Size Özel</a>
+            </li>
+            <li>
+              <a href="opportunity.html">Fırsatlar</a>
+            </li>
+            <li>
+              <a href="ring.html">Geri Dönüş</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+    <main class="main">
+      <h2 class="details__h2 center">Ürün Detayı</h2>
+      <article class="main__article details__article">
+        <section class="details__section">  
+          <img id="mainImage" class="photo details-img" src="" alt="Ürün Resmi" />
+          <div class="thumbnail-container details-container" id="thumbnails"></div>
+          <div class="product-details">
+            <p><strong>Ürün Adı:</strong> <span id="productName"></span></p>
+            <p><strong>Fiyat:</strong> <span id="productPrice"></span>₺</p>
+            <p><strong>Ağırlık:</strong> <span id="productWeight"></span></p>
+            <p><strong>Renk:</strong> <span id="productColor"></span></p>
+            <button id="addToCart" class="buy-button">Sepete Ekle</button>
+            <button id="buyNow" class="buy-button">Hemen Al</button>
+          </div>
+        </section> 
+      </article>
+    </main>
+
+    <footer>
+      <p class="footer__p">&lt;&lt;&lt; &copy; <small> Oscar Silver by Ferdi Aslan </small> &gt;&gt;&gt;</p>
+    </footer>
+
+    <script>
+      function getQueryParam(param) {
+          const urlParams = new URLSearchParams(window.location.search);
+          return urlParams.get(param);
+      }
+
+      document.getElementById("productName").textContent = getQueryParam("name") || "Bilinmeyen Ürün";
+      document.getElementById("productPrice").textContent = getQueryParam("price") || "Bilinmiyor";
+      document.getElementById("productWeight").textContent = getQueryParam("weight") || "Bilinmiyor";
+      document.getElementById("productColor").textContent = getQueryParam("color") || "Bilinmiyor";
+
+      // Ana resmi güncelle
+      const mainImage = document.getElementById("mainImage");
+      const mainImageSrc = getQueryParam("main");
+      if (mainImageSrc) {
+          mainImage.src = mainImageSrc;
+          mainImage.alt = "Ürün Resmi"; 
+      }
+
+      // Küçük resimleri ekle
+      const thumbnailsContainer = document.getElementById("thumbnails");
+      const thumbnails = getQueryParam("thumbs");
+
+      if (thumbnails) {
+          const thumbnailsArray = thumbnails.split(",");
+          thumbnailsArray.forEach(src => {
+              let img = document.createElement("img");
+              img.src = src;
+              img.alt = "Küçük Resim";
+              img.classList.add("thumbnail");
+              img.addEventListener("click", () => {
+                  mainImage.src = src;  
+              });
+              thumbnailsContainer.appendChild(img);
+          });
+      }
+    </script>
+  </body>
+</html>
